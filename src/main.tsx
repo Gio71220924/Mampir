@@ -1,0 +1,33 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import './index.css'
+import { UpdateBanner } from './components/UpdateBanner'
+import { LangProvider } from './i18n'
+import { Install } from './pages/Install'
+import { Profile } from './pages/Profile'
+import { Saved } from './pages/Saved'
+import { SignIn } from './pages/SignIn'
+import { Start } from './pages/Start'
+import { Welcome } from './pages/Welcome'
+
+const router = createBrowserRouter([
+  { path: '/', element: <Start /> },
+  { path: '/welcome', element: <Welcome /> },
+  { path: '/install', element: <Install /> },
+  // The map is by far the biggest part of the app, so it loads on its own.
+  { path: '/map', lazy: async () => ({ Component: (await import('./pages/MapPage')).MapPage }), hydrateFallbackElement: <></> },
+  { path: '/saved', element: <Saved /> },
+  { path: '/profile', element: <Profile /> },
+  { path: '/signin', element: <SignIn /> },
+  { path: '*', element: <Navigate to="/" replace /> },
+])
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <LangProvider>
+      <RouterProvider router={router} />
+      <UpdateBanner />
+    </LangProvider>
+  </StrictMode>,
+)
