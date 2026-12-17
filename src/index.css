@@ -1,0 +1,285 @@
+@import "./styles/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a { color: inherit; }
+
+h1, h2, p { margin: 0; }
+
+/* A screen fills the phone and keeps clear of the notch and the home indicator. */
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-6) calc(env(safe-area-inset-bottom) + var(--space-4));
+}
+
+.muted { color: var(--text-muted); }
+
+/* Buttons (Y2, soft): lime moves a plan forward, ink is the strong neutral action, quiet is text only.
+   A 2 px ink outline, a soft shadow and a shine on the top half; pressing sinks the button 1 px. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-soft);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.btn:active { transform: translateY(1px) scale(0.97); box-shadow: 0 2px 6px rgba(20, 18, 22, 0.2); }
+.btn-primary { background: linear-gradient(180deg, #d8fa7a 0%, var(--lime) 55%, #b5e03c 100%); color: #141216; }
+.btn-secondary { background: linear-gradient(180deg, var(--ink-btn-top) 0%, var(--ink) 100%); color: var(--paper); }
+.btn-primary::after, .btn-secondary::after { content: ""; position: absolute; z-index: -1; left: 28px; right: 28px; top: 2px; height: 38%; border-radius: 20px; pointer-events: none; }
+.btn-primary::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); }
+.btn-secondary::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)); }
+.btn-quiet { background: transparent; color: var(--ink); border-color: transparent; box-shadow: none; }
+
+/* Window: the Y2 frame around the picture that leads a screen. The title is a lowercase file name. */
+.window { border: 2px solid var(--ink); border-radius: 14px; background: var(--white); box-shadow: var(--shadow-hard); overflow: hidden; }
+.window-bar { height: 28px; padding: 0 6px 0 12px; border-bottom: 2px solid var(--ink); background: linear-gradient(180deg, var(--sky-light) 0%, var(--sky) 55%, var(--sky-deep) 100%); display: flex; align-items: center; justify-content: space-between; font: 700 12px/16px var(--font-mono); }
+.window-keys { display: flex; gap: 4px; }
+.window-keys span { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); font: 700 10px/12px var(--font-mono); text-align: center; }
+.window-body { position: relative; overflow: hidden; background: linear-gradient(180deg, #f2f9ff 0%, var(--white) 100%); }
+
+/* Moment screens (Welcome, a first visit, a new stamp): the dotted lime ground, with an ink button */
+.ground-dots { background-color: var(--lime); background-image: radial-gradient(rgba(20, 18, 22, 0.14) 1px, transparent 1.6px); background-size: 14px 14px; --text-muted: #3f3d37; }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+.btn:focus-visible, .tab:focus-visible, .search-input:focus-visible, .suggestion:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* Bottom tab bar: frosted glass, so it reads on the map in light and dark */
+:root { --tabbar-bottom: max(calc(env(safe-area-inset-bottom) - 6px), var(--space-4)); }
+.tabbar {
+  position: fixed;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--tabbar-bottom);
+  height: 62px;
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: 31px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--shadow-glass);
+  z-index: 20;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 27px;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+.tab.active { background: var(--glass-on); color: var(--ink); }
+
+/* New version ready (src/components/UpdateBanner.tsx) */
+.update-banner {
+  position: fixed;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: calc(var(--tabbar-bottom) + 74px);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ink-card);
+  background: var(--ink-card);
+  color: #f7f6f2;
+  box-shadow: 4px 4px 0 var(--lime);
+  z-index: 30;
+}
+body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { display: none; }
+.update-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: #141216; }
+.update-banner button { flex: none; height: 44px; padding: 0 var(--space-4); border: 0; border-radius: 22px; background: var(--lime); color: #141216; font-family: inherit; cursor: pointer; }
+
+/* Welcome (board v4 #1) */
+.welcome-window { flex: none; height: 222px; margin-top: var(--space-2); }
+.welcome-window .window-body { height: 190px; }
+.welcome-window img { position: absolute; }
+.w-kopi { left: 12px; top: 6px; }
+.w-monas { right: 8px; top: -4px; }
+.w-bus { left: -6px; bottom: -14px; }
+.w-bajaj { right: 4px; bottom: -6px; }
+.twinkle { position: absolute; }
+.slogan {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-top: var(--space-3);
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+  font: 700 12px/16px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.burst { position: absolute; right: 2px; top: -22px; width: 78px; height: 78px; display: grid; place-items: center; transform: rotate(-12deg); font-size: 15px; font-weight: 700; }
+.burst svg { position: absolute; inset: 0; filter: drop-shadow(3px 3px 0 #141216); }
+.burst span { position: relative; }
+.welcome-card { margin: var(--space-4) 0; padding: var(--space-4); border: 2px solid var(--ink); border-radius: var(--radius-md); background: var(--white); box-shadow: var(--shadow-hard); }
+
+/* Add to Home Screen (board v4 #2) */
+.icon-link { width: 44px; height: 44px; margin-left: -12px; flex: none; display: grid; place-items: center; }
+.home-mock { position: relative; flex: none; height: 120px; margin-top: var(--space-4); display: flex; align-items: center; justify-content: center; gap: 18px; border-radius: var(--radius-md); background: var(--ink); box-shadow: var(--shadow-hard); overflow: hidden; }
+.home-mock-app { width: 52px; height: 52px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); }
+.home-mock-mampir { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--paper); }
+.home-mock-mampir img { border-radius: 14px; }
+.home-mock-pin { position: absolute; right: 8px; top: 6px; }
+.steps { margin: var(--space-4) 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.steps li { min-height: 52px; padding: var(--space-3) 0; display: flex; align-items: center; gap: var(--space-3); border-bottom: 1px solid rgba(20, 18, 22, 0.14); }
+.steps li:last-child { border-bottom: 0; }
+.step-number { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--lime); font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes window-in { from { opacity: 0; transform: scale(0.95); } }
+  @keyframes pop-in { from { opacity: 0; transform: rotate(-12deg) scale(0.55); } }
+  @keyframes twinkle { 50% { opacity: 0.35; transform: scale(0.7); } }
+  .welcome-window { animation: window-in 260ms cubic-bezier(.23,1,.32,1) both; }
+  .burst { animation: pop-in 300ms cubic-bezier(.23,1,.32,1) 300ms both; }
+  .twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+  .twinkle:nth-of-type(2n) { animation-delay: 0.6s; }
+}
+
+/* Map screen */
+.map-screen { position: fixed; inset: 0; }
+/* The OpenStreetMap credit sits under the search box, clear of the sheet and the tab bar. */
+.map-screen .maplibregl-ctrl-top-right { top: calc(env(safe-area-inset-top) + var(--space-3) + 56px); right: var(--space-2); }
+/* Map pins (src/components/MapPin.tsx). The ring sits around the pink spot, which is the place itself. */
+.map-pin { position: relative; display: block; transform: translateY(9%); }
+.map-pin img { position: relative; display: block; width: 100%; height: 100%; pointer-events: none; }
+.map-pin-picked::before { content: ""; position: absolute; left: 50%; top: 91%; width: 46px; height: 16px; transform: translate(-50%, -50%); border: 2px solid var(--pink); border-radius: 50%; background: rgba(255, 95, 168, 0.18); }
+.map-search {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--space-3));
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 10;
+}
+.search-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--ink), 3px 3px 0 var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px keeps iPhone from zooming in on focus */
+  color: var(--ink);
+  outline: none;
+}
+.suggestions {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  overflow: hidden;
+}
+.suggestion {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.suggestion + .suggestion { border-top: 1px solid var(--line); }
+.search-note { margin: var(--space-2) var(--space-2) 0; }
+
+/* Spot sheet on the map */
+.sheet {
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: calc(var(--tabbar-bottom) + 70px);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.sheet-actions { display: flex; gap: var(--space-2); }
+.sheet-actions .btn { min-height: 52px; }
+
+/* Settings-style rows */
+.section-label {
+  margin: var(--space-8) 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.group { border-top: 2px solid var(--ink); }
+.row {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.seg { display: flex; border-radius: var(--radius-pill); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button {
+  width: 48px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg-glass { background: var(--glass); box-shadow: var(--shadow-glass); }

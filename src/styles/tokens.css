@@ -1,0 +1,105 @@
+/* Mampir design tokens, copied from the Mampir design system. */
+:root {
+  --lime: #c6f24e;
+  --ink: #141216;
+  --pink: #ff5fa8;
+  --paper: #f7f6f2;
+  --white: #ffffff;
+  --text: var(--ink);
+  --text-muted: #5c5a52;
+  --line: #e7e4dc;
+  --ink-card: #141216; /* ink panels; #2b2831 in dark so they still read as a card */
+  --ink-btn-top: #2c2932; /* the light end of an ink button; white in dark, where the button turns cream */
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-on: rgba(20, 18, 22, 0.08);
+  --shadow-glass: 0 6px 18px rgba(20, 18, 22, 0.12), inset 0 0 0 0.5px rgba(255, 255, 255, 0.85);
+  /* Y2 look */
+  --sky: #bfe2ff;
+  --sky-light: #e3f2ff;
+  --sky-deep: #8ec8ff;
+  --card-paper: #fbfaf6;
+  --notice-changed: #ffe36e;
+  --notice-stopped: #ffc9c2;
+  --stamp-tj: #1f4fbf;
+  --stamp-mrt: #141216;
+  --stamp-lrt: #4338a0;
+  --stamp-krl: #b8362c;
+  --shadow-hard: 4px 4px 0 #141216;
+  --shadow-hard-sm: 2px 2px 0 #141216;
+  --shadow-soft: 0 6px 16px rgba(20, 18, 22, 0.18);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Dark theme. Settings sets <html data-theme="light|dark">; "System" removes the
+   attribute and the media query decides. The raw tokens swap, so components need no dark rules.
+   Bright grounds (lime, pink, notices, sky, stamp and share-card paper) keep the light tokens:
+   put .on-bright on them, and .paper-object on things that are paper in real life. */
+[data-theme="dark"] {
+  --paper: #141216;
+  --white: #221f26;
+  --ink: #f4f2ec;
+  --text: var(--ink);
+  --text-muted: #bdb9ae;
+  --line: #38353d;
+  --ink-card: #2b2831;
+  --ink-btn-top: #ffffff;
+  --glass: rgba(34, 31, 38, 0.74);
+  --glass-on: rgba(244, 242, 236, 0.16);
+  --shadow-glass: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #141216;
+    --white: #221f26;
+    --ink: #f4f2ec;
+    --text: var(--ink);
+    --text-muted: #bdb9ae;
+    --line: #38353d;
+    --ink-card: #2b2831;
+    --ink-btn-top: #ffffff;
+    --glass: rgba(34, 31, 38, 0.74);
+    --glass-on: rgba(244, 242, 236, 0.16);
+    --shadow-glass: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    color-scheme: dark;
+  }
+}
+.on-bright,
+.paper-object {
+  --paper: #f7f6f2;
+  --white: #ffffff;
+  --ink: #141216;
+  --text: #141216;
+  --text-muted: #5c5a52;
+  --line: #e7e4dc;
+  --ink-btn-top: #2c2932;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-on: rgba(20, 18, 22, 0.08);
+  --shadow-glass: 0 6px 18px rgba(20, 18, 22, 0.12), inset 0 0 0 0.5px rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+}
+
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+.display { font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.02em; }
+.title { font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
+.heading { font-size: 20px; line-height: 26px; font-weight: 700; }
+.body { font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-size: 16px; line-height: 24px; font-weight: 500; }
+.label { font-size: 13px; line-height: 16px; font-weight: 500; }
+.caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+.kicker { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
