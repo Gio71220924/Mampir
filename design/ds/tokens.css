@@ -1,0 +1,65 @@
+/* Mampir: generated from tokens.json */
+:root, [data-theme="light"] {
+  --lime: #c6f24e;
+  --ink: #141216;
+  --pink: #ff5fa8;
+  --paper: #f7f6f2;
+  --white: #ffffff;
+  --surface: var(--paper);
+  --surface-raised: var(--white);
+  --text: var(--ink);
+  --text-muted: #5c5a52;
+  --line: #e7e4dc;
+  --on-lime: var(--ink);
+  --on-pink: var(--ink);
+  --sky: #bfe2ff;
+  --sky-light: #e3f2ff;
+  --sky-deep: #8ec8ff;
+  --card-paper: #fbfaf6;
+  --notice-changed: #ffe36e;
+  --notice-stopped: #ffc9c2;
+  --stamp-tj: #1f4fbf;
+  --stamp-mrt: #141216;
+  --stamp-lrt: #4338a0;
+  --stamp-krl: #b8362c;
+}
+[data-theme="dark"] {
+  --surface: var(--ink);
+  --surface-raised: #221f25;
+  --text: var(--paper);
+  --text-muted: #c9c6bd;
+  --line: #3b3934;
+  --on-lime: var(--ink);
+  --on-pink: var(--ink);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --radius-icon: 22.37%;
+  --shadow-hard: 4px 4px 0 #141216;
+  --shadow-hard-sm: 2px 2px 0 #141216;
+  --shadow-soft: 0 6px 16px rgba(20, 18, 22, 0.18);
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.02em; }
+.title { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
+.metric { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.metric-unit { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 500; }
+.heading { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.kicker { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }

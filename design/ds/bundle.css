@@ -1,0 +1,209 @@
+body { margin: 0; font-family: var(--font-sans); background: var(--surface); color: var(--text); }
+.mp-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-6); }
+.mp-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
+
+/* Focus: a solid ring in the text colour with a gap in the ground colour. 17:1 or more in both themes. */
+.mp-btn:focus-visible, .mp-save:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+
+/* Button: Y2 soft pills. A 2 px ink outline, a soft drop shadow and a shine on the top half; pressing sinks it 1 px. */
+.mp-btn { position: relative; overflow: hidden; isolation: isolate; font: inherit; font-size: 16px; line-height: 24px; font-weight: 700; height: 52px; padding: 0 var(--space-6); border-radius: var(--radius-pill); border: 2px solid var(--text); box-shadow: var(--shadow-soft); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); cursor: pointer; white-space: nowrap; transition: transform 80ms ease, box-shadow 80ms ease; }
+/* Y2 shine: a soft highlight on the top half of a filled button. */
+.mp-btn-primary::after, .mp-btn-secondary::after { content: ""; position: absolute; z-index: -1; left: 28px; right: 28px; top: 2px; height: 38%; border-radius: 20px; pointer-events: none; }
+.mp-btn-primary::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); }
+.mp-btn-secondary::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)); }
+.mp-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(20, 18, 22, 0.2); }
+.mp-btn-sm { height: 36px; padding: 0 var(--space-4); font-size: 13px; line-height: 16px; box-shadow: 0 3px 8px rgba(20, 18, 22, 0.16); }
+.mp-btn-sm.mp-btn-primary::after, .mp-btn-sm.mp-btn-secondary::after { left: 14px; right: 14px; }
+.mp-btn-primary { background: linear-gradient(180deg, #d8fa7a 0%, var(--lime) 55%, #b5e03c 100%); color: var(--on-lime); border-color: var(--ink); }
+.mp-btn-secondary { background: linear-gradient(180deg, #2c2932 0%, var(--ink) 100%); color: var(--paper); border-color: var(--ink); }
+[data-theme="dark"] .mp-btn-secondary { background: linear-gradient(180deg, #ffffff 0%, var(--paper) 100%); color: var(--ink); border-color: var(--paper); }
+.mp-btn-quiet { background: transparent; color: var(--text); border-color: transparent; box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mp-btn-quiet:active { transform: none; box-shadow: none; }
+.mp-btn:disabled { cursor: not-allowed; opacity: .45; }
+/* Danger: deleting for good. White outline, the pink mark, a pink shadow. Never lime, never ink. */
+.mp-btn-danger { background: var(--surface-raised); color: var(--text); box-shadow: 0 6px 16px rgba(255, 95, 168, 0.32); }
+.mp-btn-danger::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 2px var(--text); flex: none; }
+.mp-btn-danger:active { box-shadow: 0 2px 6px rgba(255, 95, 168, 0.32); }
+
+/* SaveToggle: the pink stop. Saved = pink dot on ink (6.6:1). */
+.mp-save { font: inherit; font-size: 13px; line-height: 16px; font-weight: 500; height: 36px; padding: 0 var(--space-4) 0 var(--space-3); border-radius: var(--radius-pill); border: 1.5px solid var(--text-muted); background: var(--surface-raised); color: var(--text); display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; white-space: nowrap; }
+.mp-save-sm { height: 32px; }
+.mp-save-dot { width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--text-muted); flex: none; }
+.mp-save.is-saved { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mp-save.is-saved .mp-save-dot { background: var(--pink); border: none; }
+[data-theme="dark"] .mp-save.is-saved { background: var(--surface-raised); border-color: var(--text-muted); }
+
+/* LineChip */
+.mp-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border-radius: var(--radius-pill); background: var(--surface-raised); box-shadow: inset 0 0 0 1.5px var(--text); font-size: 13px; line-height: 16px; white-space: nowrap; }
+.mp-chip-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text); flex: none; }
+.mp-chip-logo { height: 16px; width: auto; display: block; flex: none; }
+.mp-chip:has(.mp-chip-logo) { background: #ffffff; }
+.mp-chip-mode { font-weight: 700; color: var(--text); }
+.mp-chip-line { color: var(--text-muted); }
+
+/* RouteSteps: dotted rail = walk, solid rail = ride. */
+.mp-route { list-style: none; margin: 0; padding: 0; }
+.mp-route-step { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: var(--space-3); padding-bottom: var(--space-6); }
+.mp-route-step.is-last { padding-bottom: 0; }
+.mp-route-step::before { content: ""; position: absolute; left: 6px; top: 18px; bottom: -2px; width: 4px; border-radius: 2px; }
+.mp-route-step.leg-ride::before { background: var(--text-muted); }
+.mp-route-step.leg-walk::before { background: radial-gradient(circle, var(--text-muted) 1.8px, transparent 2.2px) center top / 4px 8px repeat-y; }
+.mp-route-step.is-last::before { display: none; }
+.mp-route-node { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; box-sizing: border-box; border: 3px solid var(--text); background: var(--surface); position: relative; z-index: 1; }
+.mp-route-step.is-done .mp-route-node { background: var(--text); }
+.mp-route-step.is-current .mp-route-node { background: var(--pink); border-color: var(--ink); }
+[data-theme="dark"] .mp-route-step.is-current .mp-route-node { border-color: var(--paper); }
+.mp-route-step.is-last .mp-route-node { background: var(--text); }
+.mp-route-title { font-size: 16px; line-height: 20px; font-weight: 500; }
+.mp-route-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.mp-route-detail { font-size: 13px; line-height: 16px; color: var(--text-muted); }
+
+/* PlaceCard */
+.mp-card { width: 280px; border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.mp-card-media { position: relative; height: 140px; }
+.mp-card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-card-ph { width: 100%; height: 100%; background: var(--lime); }
+.mp-card-save { position: absolute; top: var(--space-3); right: var(--space-3); }
+.mp-card-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); }
+.mp-card-meta { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.mp-card-name { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--text); }
+.mp-card-access { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.mp-card-walk { font-size: 13px; line-height: 16px; color: var(--text-muted); }
+
+/* NavBar: a thin back arrow on the same line as the screen name, one optional action. */
+.mp-navbar { min-height: 44px; display: flex; align-items: center; gap: var(--space-1); }
+.mp-navbar-back { width: 44px; height: 44px; flex: none; margin-left: -12px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; cursor: pointer; border-radius: 22px; }
+.mp-navbar-back .material-symbols-rounded { font-size: 24px; width: 24px; height: 24px; line-height: 24px; overflow: hidden; display: inline-block; }
+.mp-navbar-back:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--text); }
+.mp-navbar-title { margin: 0; min-width: 0; flex: 1; text-align: left; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.mp-navbar-right { flex: none; display: flex; justify-content: flex-end; }
+.mp-navbar-right > * { margin-right: -12px; }
+
+/* CodeInput: six boxes, one real input over them. */
+.mp-code { position: relative; display: flex; justify-content: space-between; gap: var(--space-2); max-width: 342px; }
+.mp-code-box { width: 48px; height: 60px; box-sizing: border-box; border-radius: 12px; background: var(--surface-raised); box-shadow: inset 0 0 0 1.5px var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 32px; line-height: 36px; font-weight: 700; color: var(--text); }
+.mp-code-box.is-filled { box-shadow: inset 0 0 0 2px var(--text); }
+.mp-code-box.is-active { box-shadow: inset 0 0 0 3px var(--text), 3px 3px 0 var(--lime); }
+.mp-code-caret { width: 2px; height: 28px; background: var(--text); animation: mp-caret 1s steps(1) infinite; }
+@keyframes mp-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mp-code-caret { animation: none; } }
+.mp-code.is-error .mp-code-box { box-shadow: inset 0 0 0 2px var(--text), 3px 3px 0 var(--pink); }
+.mp-code.is-expired .mp-code-box { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.mp-code-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; }
+
+/* ErrorNote: the pink dot with an ink ring, then the words. Text stays in text colour. */
+.mp-error { margin: 0; display: flex; gap: var(--space-2); align-items: flex-start; font-size: 16px; line-height: 24px; color: var(--text); }
+.mp-error-dot { width: 12px; height: 12px; margin-top: 6px; flex: none; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 2px var(--text); }
+.mp-error-sm { font-size: 12px; line-height: 16px; }
+.mp-error-sm .mp-error-dot { width: 10px; height: 10px; margin-top: 3px; }
+
+/* Icons inside components (Material Symbols Rounded, loaded by the page) */
+.mp-icon { display: inline-block; overflow: hidden; font-size: 24px; width: 24px; height: 24px; line-height: 24px; }
+
+/* Sticker: the art is die-cut with its own white edge. Tilt, soft shadow, lifted while dragging, dashed ring when picked. */
+.mp-sticker { position: relative; display: inline-block; flex: none; filter: drop-shadow(0 2px 2px rgba(20, 18, 22, .18)); transition: transform .18s ease-out, filter .18s ease-out; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mp-sticker img { width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+.mp-sticker.is-lifted { filter: drop-shadow(0 18px 14px rgba(20, 18, 22, .35)); }
+.mp-sticker.is-selected::before { content: ""; position: absolute; inset: -7px; border: 2px dashed var(--text); border-radius: 50%; pointer-events: none; }
+.mp-sticker:focus-visible { outline: none; }
+.mp-sticker:focus-visible::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); pointer-events: none; }
+/* Holo: every 10th spot in an area. A moving rainbow sheen masked to the sticker's own shape. */
+.mp-sticker-holo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .85; background: linear-gradient(115deg, transparent 15%, rgba(255, 64, 180, .55) 32%, rgba(64, 220, 255, .55) 48%, rgba(255, 236, 64, .55) 64%, transparent 82%); background-size: 260% 260%; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; animation: mp-holo 2.6s linear infinite; }
+@keyframes mp-holo { 0% { background-position: 100% 0; } 100% { background-position: 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .mp-sticker-holo { animation: none; background-position: 50% 50%; } .mp-sticker { transition: none; } }
+
+/* StickerTray */
+.mp-tray-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.mp-tray-title { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.mp-tray-hint { font-size: 12px; line-height: 16px; color: var(--text-muted); text-align: right; }
+.mp-tray-row { margin-top: var(--space-2); display: flex; gap: var(--space-3); align-items: center; min-height: 84px; }
+.mp-tray-slot { position: relative; width: 80px; height: 80px; flex: none; box-sizing: border-box; padding: 4px; border-radius: var(--radius-md); border: 2px dashed var(--text-muted); background: var(--surface-raised); cursor: pointer; }
+.mp-tray-slot img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.mp-tray-slot:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.mp-tray-new { position: absolute; right: -8px; top: -9px; padding: 0 6px; border-radius: var(--radius-sm); border: 2px solid var(--ink); background: var(--lime); color: var(--on-lime); font-size: 11px; line-height: 14px; font-weight: 700; }
+.mp-tray-empty { margin: var(--space-2) 0 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+
+/* Toast: ink bar with the lime shadow, actions as underlined words, each 44 px tall. */
+.mp-toast { min-height: 56px; box-sizing: border-box; padding: 4px 4px 4px var(--space-4); border-radius: var(--radius-md); background: var(--ink); color: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--lime); display: flex; align-items: center; gap: var(--space-1); }
+.mp-toast-img { width: 40px; height: 40px; flex: none; margin-left: -6px; }
+.mp-toast-text { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; }
+.mp-toast-action { flex: none; height: 44px; padding: 0 var(--space-3) 0 var(--space-2); border: 0; background: transparent; display: flex; align-items: center; font: inherit; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mp-toast-action.is-lime { color: var(--lime); }
+.mp-toast-action:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; border-radius: var(--radius-sm); }
+[data-theme="dark"] .mp-toast { background: var(--surface-raised); border-color: var(--text-muted); }
+
+/* Switch: 52 x 32 track inside a 44 px tap area. Off shows its edge (3:1), on is ink (lime in dark). */
+.mp-switch { position: relative; width: 52px; height: 44px; flex: none; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.mp-switch::before { content: ""; position: absolute; left: 0; top: 6px; width: 52px; height: 32px; border-radius: 16px; background: var(--line); box-shadow: inset 0 0 0 1.5px var(--text-muted); transition: background .15s ease; }
+.mp-switch-knob { position: absolute; left: 2px; top: 8px; width: 28px; height: 28px; border-radius: 14px; background: var(--white); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transition: transform .15s ease; }
+.mp-switch.is-on::before { background: var(--ink); box-shadow: none; }
+.mp-switch.is-on .mp-switch-knob { transform: translateX(20px); }
+.mp-switch:disabled { opacity: .45; cursor: not-allowed; }
+.mp-switch:focus-visible { outline: none; }
+.mp-switch:focus-visible::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+[data-theme="dark"] .mp-switch.is-on::before { background: var(--lime); }
+[data-theme="dark"] .mp-switch.is-on .mp-switch-knob { background: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mp-switch::before, .mp-switch-knob { transition: none; } }
+
+/* EtaCompare */
+.mp-eta { padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); border: 2px solid var(--text); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); }
+.mp-eta-k { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.mp-eta-v { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.mp-eta-v.is-old { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+.mp-eta-now { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+.mp-eta-delta { padding: 0 6px; border-radius: var(--radius-sm); background: var(--pink); color: var(--on-pink); border: 2px solid var(--ink); font-size: 13px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+
+/* StepStrip */
+.mp-strip { padding: var(--space-2); border-radius: var(--radius-md); border: 2px dashed var(--text-muted); display: grid; gap: var(--space-1); }
+.mp-strip-step { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mp-strip-step img { width: 58px; height: 58px; display: block; }
+.mp-strip-step span { font-size: 13px; line-height: 16px; font-weight: 700; text-align: center; }
+.mp-strip-arrow { align-self: center; margin-top: -18px; color: var(--text-muted); }
+
+/* InfoCard */
+.mp-info { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); border: 2px solid var(--text); display: flex; gap: var(--space-3); align-items: flex-start; }
+.mp-info-icon { width: 28px; height: 28px; flex: none; display: flex; align-items: center; color: var(--text); }
+.mp-info-body { min-width: 0; }
+.mp-info-title { font-size: 16px; line-height: 24px; font-weight: 500; }
+.mp-info-text { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+/* SettingMock: looks like the other app's control, kept in Mampir's outline and shadow so it reads as a picture. */
+.mp-setmock { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-raised); border: 2px solid var(--text); box-shadow: 4px 4px 0 var(--text); }
+.mp-setmock-title { font-size: 13px; line-height: 16px; font-weight: 700; }
+.mp-setmock-row { margin-top: var(--space-2); display: flex; align-items: center; gap: var(--space-3); }
+.mp-setmock-icon { width: 36px; height: 36px; flex: none; border-radius: 18px; background: var(--lime); color: var(--on-lime); border: 2px solid var(--ink); box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.mp-setmock-value { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.mp-setmock-role { flex: none; padding: 4px 6px 4px 10px; border-radius: var(--radius-sm); border: 1.5px solid var(--text-muted); font-size: 13px; line-height: 16px; font-weight: 700; display: flex; align-items: center; }
+
+/* ---------------------------------------------------------------- Y2 look */
+
+/* Kicker: section labels and window titles in capitals. */
+.kicker { text-transform: uppercase; }
+
+/* Window: the Y2 frame for a photo, an illustration or a preview. */
+.mp-window { position: relative; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); box-shadow: var(--shadow-hard); overflow: hidden; color: var(--ink); }
+.mp-window-bar { height: 28px; box-sizing: border-box; padding: 0 6px 0 12px; border-bottom: 2px solid var(--ink); background: linear-gradient(180deg, var(--sky-light) 0%, var(--sky) 55%, var(--sky-deep) 100%); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.mp-window-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; }
+.mp-window-keys { display: flex; gap: 4px; flex: none; }
+.mp-window-keys span { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); font: 700 10px/12px var(--font-mono); text-align: center; }
+.mp-window-body { position: relative; overflow: hidden; background: linear-gradient(180deg, #f2f9ff 0%, var(--white) 100%); }
+.mp-window-body > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mp-window-credit { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 8px; background: rgba(20, 18, 22, 0.64); color: #ffffff; font-size: 12px; line-height: 16px; }
+
+/* Burst: a starburst sticker for a moment (free!, new!). One per screen at most. */
+.mp-burst { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--ink); }
+.mp-burst > svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(3px 3px 0 var(--ink)); overflow: visible; }
+.mp-burst-label { position: relative; font-family: var(--font-sans); font-size: 15px; line-height: 16px; font-weight: 700; text-transform: lowercase; text-align: center; }
+
+/* Tag: a tilted mono label for a slogan or a status on a moment screen. */
+.mp-tag { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; box-sizing: border-box; border-radius: 16px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--ink); color: var(--lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-2deg); white-space: nowrap; }
+.mp-tag-light { background: var(--white); color: var(--ink); }
+.mp-tag > svg { width: 14px; height: 14px; flex: none; }
+
+/* Ground: the lime dot grid of a moment screen (Welcome, a first visit, a new stamp). */
+.mp-ground-dots { background-color: var(--lime); background-image: radial-gradient(rgba(20, 18, 22, 0.14) 1px, transparent 1.6px); background-size: 14px 14px; }
+
+/* Sparkle: the four-point star in a Y2 ink button and a tag. */
+.mp-sparkle { width: 16px; height: 16px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) { .mp-btn { transition: none; } }
