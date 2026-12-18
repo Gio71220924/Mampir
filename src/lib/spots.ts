@@ -6,6 +6,26 @@ export type Spot = {
   address: string
   lat: number
   lng: number
+  kind?: string // the OSM tag, such as amenity=cafe (see src/lib/kinds.ts)
+  area?: string // the district, such as Kebayoran Baru
+}
+
+// A spot's own page address, so a spot can be opened again or shared: /spot?id=osm:N123&name=...
+export function spotPath(spot: Spot) {
+  const params = new URLSearchParams({ id: spot.placeId, name: spot.name, lat: String(spot.lat), lng: String(spot.lng) })
+  if (spot.kind) params.set('kind', spot.kind)
+  if (spot.area) params.set('area', spot.area)
+  if (spot.address) params.set('address', spot.address)
+  return `/spot?${params}`
+}
+
+export function spotFromParams(params: URLSearchParams): Spot | null {
+  const placeId = params.get('id')
+  const name = params.get('name')
+  const lat = Number(params.get('lat'))
+  const lng = Number(params.get('lng'))
+  if (!placeId?.startsWith('osm:') || !name || !Number.isFinite(lat) || !Number.isFinite(lng)) return null
+  return { placeId, name, lat, lng, address: params.get('address') ?? '', kind: params.get('kind') ?? undefined, area: params.get('area') ?? undefined }
 }
 
 // Monas, the middle of the map on first open.

@@ -7,6 +7,8 @@ type Feature = {
   properties: {
     osm_type: string
     osm_id: number
+    osm_key?: string
+    osm_value?: string
     name?: string
     street?: string
     housenumber?: string
@@ -36,6 +38,8 @@ export async function searchPlaces(query: string, lang: 'en' | 'id', signal: Abo
       address: [street, p.district, p.city].filter(Boolean).join(', '),
       lat: geometry.coordinates[1],
       lng: geometry.coordinates[0],
+      kind: p.osm_key && p.osm_value ? `${p.osm_key}=${p.osm_value}` : undefined,
+      area: p.district ?? p.city,
     }]
   })
 }
