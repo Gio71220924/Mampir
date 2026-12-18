@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
+import { AiLimitError, aiSearch, aiSearchAvailable } from '../lib/aiSearch'
 import { searchPlaces, spotFromSuggestion, type Suggestion } from '../lib/search'
 import type { Spot } from '../lib/spots'
 
@@ -9,6 +10,8 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
   const [input, setInput] = useState('')
   const [results, setResults] = useState<Suggestion[]>([])
   const [status, setStatus] = useState<'idle' | 'empty' | 'error'>('idle')
+  // Search with AI: what it read the words as, or why it couldn't run.
+  const [ai, setAi] = useState<{ q: string; state: 'busy' | 'done' | 'limit' | 'error'; read?: string }>()
 
   const query = input.trim()
   const searching = query.length >= 3
@@ -33,6 +36,19 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
       window.clearTimeout(timer)
     }
   }, [query, searching, lang])
+
+  async function askAi() {
+    setAi({ q: query, state: 'busy' })
+    try {
+      const { reading, results: found } = await aiSearch(query, lang)
+      const read = [reading.query, reading.category && t('aiKind'), reading.area].filter(Boolean).join(' · ')
+      setResults(found)
+      setStatus(found.length ? 'idle' : 'empty')
+      setAi({ q: query, state: 'done', read })
+    } catch (e) {
+      setAi({ q: query, state: e instanceof AiLimitError ? 'limit' : 'error' })
+    }
+  }
 
   async function pick(s: Suggestion) {
     try {
@@ -75,6 +91,21 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
         <p className="search-note caption" role="status">
           {status === 'empty' ? t('noResults') : t('searchError')}
         </p>
+      )}
+      {searching && aiSearchAvailable && (
+        <div className="ai-row">
+          {ai?.q === query && ai.state !== 'busy' ? (
+            <p className="caption" role="status">
+              {ai.state === 'done' && (ai.read ? t('aiRead', { read: ai.read }) : t('aiUnsure'))}
+              {ai.state === 'limit' && t('aiLimit')}
+              {ai.state === 'error' && t('aiError')}
+            </p>
+          ) : (
+            <button type="button" className="btn btn-quiet ai-button" disabled={ai?.state === 'busy'} onClick={askAi}>
+              {ai?.state === 'busy' ? t('aiBusy') : t('aiSearch')}
+            </button>
+          )}
+        </div>
       )}
     </div>
   )
