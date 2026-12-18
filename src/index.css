@@ -79,7 +79,7 @@ h1, h2, p { margin: 0; }
 .tabbar {
   position: fixed;
   left: var(--space-4);
-  right: var(--space-4);
+  right: calc(var(--space-4) + 62px + var(--space-2)); /* room for the round Search button */
   bottom: var(--tabbar-bottom);
   height: 62px;
   display: flex;
@@ -327,3 +327,10 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
   @keyframes sheet-up { from { transform: translateY(100%); } }
   .ask-sheet { animation: sheet-up 300ms cubic-bezier(.23,1,.32,1) both; }
 }
+
+/* Search, the round button beside the tab bar (boards v4 #4, More #10) */
+.tab-search { position: fixed; right: var(--space-4); bottom: var(--tabbar-bottom); z-index: 20; width: 62px; height: 62px; border-radius: 31px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: var(--shadow-glass); color: var(--ink); text-decoration: none; font-size: 11px; line-height: 13px; font-weight: 700; }
+.tab-search:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* Offline (board More #16) */
+.offline-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-pill); border: 1.5px solid var(--ink); }

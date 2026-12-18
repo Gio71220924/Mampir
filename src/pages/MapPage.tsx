@@ -7,11 +7,13 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { Icon } from '../components/Icon'
 import { MapPin } from '../components/MapPin'
 import { NearYou } from '../components/NearYou'
+import { OfflineScreen } from '../components/OfflineScreen'
 import { useDark } from '../components/Obj3D'
 import { PlaceSearch } from '../components/PlaceSearch'
 import { SpotSheet } from '../components/SpotSheet'
 import { TabBar } from '../components/TabBar'
 import { useT } from '../i18n'
+import { useOnline } from '../lib/online'
 import { locate, needsAskSheet, ROUGH_METERS, type Here, type LocateFailure } from '../lib/location'
 import { JAKARTA_CENTER, rememberPendingSave, type Spot } from '../lib/spots'
 
@@ -28,6 +30,7 @@ export function MapPage() {
   const dark = useDark()
   const map = useRef<MapRef>(null)
   const { t } = useT()
+  const online = useOnline()
   const routeState = useLocation().state as { locate?: boolean } | null
   const [spot, setSpot] = useState<Spot | null>(null)
   // Show where I am: Mampir's sheet first, then the browser's box (CLAUDE.md, Location).
@@ -70,6 +73,16 @@ export function MapPage() {
     const id = window.setTimeout(findMe) // after this render, not inside it
     return () => window.clearTimeout(id)
   }, [routeState]) // eslint-disable-line react-hooks/exhaustive-deps -- findMe only reads setters and the map
+
+  // The map and search both need signal (board More #16).
+  if (!online) {
+    return (
+      <>
+        <OfflineScreen />
+        <TabBar />
+      </>
+    )
+  }
 
   return (
     <>

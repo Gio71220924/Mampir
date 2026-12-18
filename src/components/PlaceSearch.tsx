@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { useT } from '../i18n'
 import { AiLimitError, aiSearch, aiSearchAvailable } from '../lib/aiSearch'
 import { searchOutside, searchPlaces, spotFromSuggestion, type FarPlace, type Suggestion } from '../lib/search'
@@ -9,6 +10,12 @@ import type { Spot } from '../lib/spots'
 // Search box with suggestions from OpenStreetMap (see src/lib/search.ts).
 export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
   const { t, lang } = useT()
+  const field = useRef<HTMLInputElement>(null)
+  const { hash } = useLocation()
+  // The Search tab (/map#search) lands here with the keyboard up.
+  useEffect(() => {
+    if (hash === '#search') field.current?.focus()
+  }, [hash])
   const [input, setInput] = useState('')
   const [results, setResults] = useState<Suggestion[]>([])
   const [status, setStatus] = useState<'idle' | 'empty' | 'error'>('idle')
@@ -70,6 +77,7 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
   return (
     <div>
       <input
+        ref={field}
         className="search-input"
         type="search"
         enterKeyHint="search"
