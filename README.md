@@ -1,4 +1,9 @@
-<p align="center"><img src="public/icons/icon.svg" width="112" alt="Mampir"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/mampir-lockup-horizontal-dark-bg.svg">
+    <img src="public/brand/mampir-lockup-horizontal-light-bg.svg" width="280" alt="Mampir">
+  </picture>
+</p>
 
 # Mampir
 
