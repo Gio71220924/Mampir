@@ -2,6 +2,8 @@
 
 A Jakarta places wishlist with the MRT, LRT, KRL or TJ ride to every spot. Installable web app (PWA).
 
+Live: https://mampir-zeta.vercel.app (the Mampir domain comes later).
+
 This is week 1 of the v1 plan: guests can open the map, search places in Greater Jakarta, open a spot and tap **Go** for Google Maps transit directions. Saving needs an account, which week 3 adds.
 
 ## What is here
@@ -64,8 +66,10 @@ Free projects pause after a week without activity; open the dashboard and resume
 
 1. Push this folder to a GitHub repository (`.env.local` is ignored by git; keep it that way).
 2. In Vercel, import the repository. Framework: Vite. Build command `npm run build`, output `dist`.
-3. Add the same `VITE_...` variables under Project Settings > Environment Variables.
+3. Add the same `VITE_...` variables under Project Settings > Environment Variables, for Production and Preview. Skip the Supabase integration Vercel offers: it adds secret keys the app must not have.
 4. Add the Mampir domain under Project Settings > Domains.
+
+Every push to `main` deploys by itself. `VITE_` variables are baked in when the app is built, so after changing one, redeploy (or push) before it takes effect.
 
 ## Check on an iPhone
 
