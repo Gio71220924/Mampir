@@ -339,3 +339,19 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 .stop-marker { display: flex; align-items: center; gap: 4px; pointer-events: none; }
 .stop-dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--ink); border: 3px solid var(--white); box-shadow: 0 0 0 1.5px var(--ink); }
 .stop-label { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--white); border: 1.5px solid var(--ink); color: var(--ink); white-space: nowrap; box-shadow: var(--shadow-soft); }
+
+/* Profile and Settings (boards More #39, v4-Settings) */
+.screen-top { display: flex; justify-content: space-between; align-items: center; }
+.screen-top .gear { margin: 0 -12px 0 0; color: var(--ink); }
+.nav-bar { display: flex; align-items: center; gap: var(--space-1); min-height: 44px; }
+.profile-head { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+.avatar { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ink-card); color: var(--lime); }
+.choice-row { display: flex; gap: var(--space-2); padding-top: var(--space-3); border-top: 2px solid var(--ink); }
+.choice { flex: 1; min-height: 52px; padding: var(--space-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); border-radius: var(--radius-md); border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font: inherit; cursor: pointer; }
+.choice[aria-checked="true"] { border: 2px solid var(--ink); box-shadow: var(--shadow-hard-sm); }
+.theme-preview { position: relative; width: 56px; height: 36px; border-radius: 8px; border: 1.5px solid #141216; overflow: hidden; display: flex; }
+.theme-preview span { flex: 1; }
+.theme-preview-light span { background: #f7f6f2; }
+.theme-preview-dark span { background: #141216; }
+.theme-preview-system span:first-child { background: #f7f6f2; }
+.theme-preview-system span:last-child { background: #141216; }

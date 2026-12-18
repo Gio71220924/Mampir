@@ -8,6 +8,7 @@ import { Install } from './pages/Install'
 import { LocationOff } from './pages/LocationOff'
 import { Profile } from './pages/Profile'
 import { Saved } from './pages/Saved'
+import { Settings } from './pages/Settings'
 import { SignIn } from './pages/SignIn'
 import { SpotPage } from './pages/SpotPage'
 import { Start } from './pages/Start'
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
   { path: '/location-off', element: <LocationOff /> },
   { path: '/saved', element: <Saved /> },
   { path: '/profile', element: <Profile /> },
+  { path: '/settings', element: <Settings /> },
   { path: '/signin', element: <SignIn /> },
   { path: '*', element: <Navigate to="/" replace /> },
 ])

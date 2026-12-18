@@ -10,6 +10,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>Mampir</title>
+    <script>
+      // Theme and language before the first paint (src/lib/theme.ts, src/i18n.tsx), so nothing flashes.
+      try {
+        var t = localStorage.getItem('mampir.theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+        var l = localStorage.getItem('mampir.lang')
+        if (l === 'en' || l === 'id') document.documentElement.lang = l
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

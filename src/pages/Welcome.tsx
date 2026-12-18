@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Sparkle } from '../components/Icon'
 import { Obj3D } from '../components/Obj3D'
-import { useT, type Lang } from '../i18n'
+import { LangSwitch } from '../components/LangSwitch'
+import { useT } from '../i18n'
 import { canInstallOnIPhone } from '../lib/install'
 
 export const SEEN_WELCOME_KEY = 'mampir.seenWelcome'
@@ -17,7 +18,7 @@ function markSeen() {
 
 // Board v4 #1, Welcome: no sign-up to look around.
 export function Welcome() {
-  const { t, lang, setLang } = useT()
+  const { t } = useT()
   const navigate = useNavigate()
 
   // The map is a big download of its own; fetch it while the person reads this screen.
@@ -29,13 +30,7 @@ export function Welcome() {
     <main className="screen ground-dots on-bright">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <img src="/brand/mampir-lockup-horizontal-light-bg.svg" alt="Mampir" width={164} height={30} />
-        <div className="seg seg-glass" role="group" aria-label={t('language')}>
-          {(['en', 'id'] as Lang[]).map((l) => (
-            <button key={l} type="button" aria-pressed={lang === l} aria-label={l === 'en' ? 'English' : 'Bahasa Indonesia'} onClick={() => setLang(l)}>
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <LangSwitch glass />
       </div>
 
       <div className="window welcome-window" aria-hidden="true">
