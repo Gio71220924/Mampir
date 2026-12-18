@@ -25,6 +25,7 @@ This is week 1 of the v1 plan: guests can open the map, search places in Greater
 | `.claude/settings.json` | Claude Code project settings: commits and pull requests without Claude attribution |
 | `docs/build-plan.md` | The v1 plan: scope, decisions, weeks and gates |
 | `design/` | Every screen of the final design as HTML (English and Indonesian copy), and the Mampir design system in `design/ds/` |
+| `design/ds/README.md` | The brand guide: logo, colour, type, the Y2 look, components, voice and the iOS web app rules |
 
 ## Run it on your laptop
 
