@@ -10,7 +10,7 @@ export default defineConfig({
     // added to the Home Screen and opens full screen from there.
     VitePWA({
       registerType: 'prompt', // UpdateBanner asks first; Mampir never reloads by itself
-      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon-32.png', 'fonts/*.woff2'],
+      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/mampir-favicon-32.svg', 'fonts/*.woff2'],
       manifest: {
         name: 'Mampir',
         short_name: 'Mampir',
@@ -24,6 +24,8 @@ export default defineConfig({
         icons: [
           { src: '/icons/pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/pwa-512.png', sizes: '512x512', type: 'image/png' },
+          // Android crops this one to its own shape; the m sits inside the safe middle 80%.
+          { src: '/icons/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),
