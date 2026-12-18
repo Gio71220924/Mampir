@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
 import { AiLimitError, aiSearch, aiSearchAvailable } from '../lib/aiSearch'
-import { searchPlaces, spotFromSuggestion, type Suggestion } from '../lib/search'
+import { searchOutside, searchPlaces, spotFromSuggestion, type FarPlace, type Suggestion } from '../lib/search'
+import { Icon } from './Icon'
+import { Obj3D } from './Obj3D'
 import type { Spot } from '../lib/spots'
 
 // Search box with suggestions from OpenStreetMap (see src/lib/search.ts).
@@ -10,6 +12,7 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
   const [input, setInput] = useState('')
   const [results, setResults] = useState<Suggestion[]>([])
   const [status, setStatus] = useState<'idle' | 'empty' | 'error'>('idle')
+  const [far, setFar] = useState<FarPlace[]>([])
   // Search with AI: what it read the words as, or why it couldn't run.
   const [ai, setAi] = useState<{ q: string; state: 'busy' | 'done' | 'limit' | 'error'; read?: string }>()
 
@@ -23,7 +26,10 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
     const timer = window.setTimeout(async () => {
       try {
         const list = await searchPlaces(query, lang, abort.signal)
+        // Nothing inside Jabodetabek: one more look farther away (v4-SearchOutside).
+        const outside = list.length ? [] : await searchOutside(query, lang, abort.signal)
         setResults(list)
+        setFar(outside)
         setStatus(list.length ? 'idle' : 'empty')
       } catch {
         if (abort.signal.aborted) return
@@ -43,6 +49,7 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
       const { reading, results: found } = await aiSearch(query, lang)
       const read = [reading.query, reading.category && t('aiKind'), reading.area].filter(Boolean).join(' · ')
       setResults(found)
+      setFar([])
       setStatus(found.length ? 'idle' : 'empty')
       setAi({ q: query, state: 'done', read })
     } catch (e) {
@@ -87,10 +94,48 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
           </li>
         </ul>
       )}
-      {searching && status !== 'idle' && (
-        <p className="search-note caption" role="status">
-          {status === 'empty' ? t('noResults') : t('searchError')}
-        </p>
+      {searching && status === 'error' && (
+        <p className="search-note caption" role="status">{t('searchError')}</p>
+      )}
+      {searching && status === 'empty' && far.length > 0 && (
+        <div className="search-panel" role="status">
+          <div className="notice on-bright">
+            <Icon name="travel" />
+            <span>
+              <span className="body-strong" style={{ display: 'block' }}>{t('outsideTitle')}</span>
+              <span className="caption">{t('outsideBody')}</span>
+            </span>
+          </div>
+          <h2 className="kicker">{t('outsideFound')}</h2>
+          <ul className="far-list">
+            {far.map((f) => (
+              <li key={f.mapsUrl}>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span className="body-strong" style={{ display: 'block' }}>{f.name}</span>
+                  <span className="caption muted">{[f.where, t('kmFromJakarta', { km: f.km.toLocaleString(lang) })].filter(Boolean).join(' · ')}</span>
+                </span>
+                <a className="maps-chip label" href={f.mapsUrl} target="_blank" rel="noreferrer" aria-label={`${t('openInMaps')} ${f.name}`}>
+                  <Icon name="openNew" size={18} />Maps
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {searching && status === 'empty' && far.length === 0 && (
+        <div className="search-panel" role="status">
+          <div style={{ textAlign: 'center' }}>
+            <Obj3D name="halte-tj" size={84} sticker={false} />
+            <h2 className="heading">{t('emptyTitle', { q: query })}</h2>
+            <p className="body muted">{t('emptyBody')}</p>
+          </div>
+          <h3 className="kicker">{t('tryThis')}</h3>
+          <ul className="tips">
+            <li><Icon name="spellcheck" /><span className="body">{t('tipSpelling')}</span></li>
+            <li><Icon name="place" /><span className="body">{t('tipArea')}</span></li>
+            <li><Icon name="mapFill" /><span className="body">{t('tipStation')}</span></li>
+          </ul>
+        </div>
       )}
       {searching && aiSearchAvailable && (
         <div className="ai-row">

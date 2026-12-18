@@ -1,5 +1,5 @@
 import { JABODETABEK, type Spot } from './spots'
-import { loadStations } from './stations'
+import { distanceMeters, loadStations } from './stations'
 
 // Place search on OpenStreetMap data through Geoapify (https://www.geoapify.com). The free plan
 // needs no card; its key is public by design, locked to Mampir's domains in the Geoapify
@@ -102,4 +102,24 @@ export async function areaCenter(area: string): Promise<{ lat: number; lng: numb
   const { results } = await get('/v1/geocode/search', { text: `${area}, Jakarta`, filter: `rect:${west},${south},${east},${north}`, bias: 'proximity:106.8272,-6.1754', limit: '1', format: 'json' })
   const r = results?.[0]
   return r ? { lat: r.lat, lng: r.lon, name: r.formatted } : null
+}
+
+// A place outside Jabodetabek: shown greyed with its distance and a Google Maps link, never saved.
+export type FarPlace = { name: string; where: string; km: number; mapsUrl: string }
+
+// Asked only when the search inside Jabodetabek found nothing (v4-SearchOutside).
+export async function searchOutside(query: string, lang: 'en' | 'id', signal: AbortSignal): Promise<FarPlace[]> {
+  // Anywhere in Indonesia, with no pull toward Jakarta: Jakarta's own matches were already tried.
+  const { results } = (await get('/v1/geocode/autocomplete', { text: query, filter: 'countrycode:id', lang, limit: '5', format: 'json' }, signal)) as {
+    results: (AutocompleteResult & { state?: string; county?: string; country?: string })[]
+  }
+  const { west, south, east, north } = JABODETABEK
+  return results.flatMap((r) => {
+    const inside = r.lon >= west && r.lon <= east && r.lat >= south && r.lat <= north
+    if (!r.name || inside || NOT_SPOTS.has(r.result_type ?? '')) return []
+    const where = [r.county ?? r.city, r.state ?? r.country].filter(Boolean).join(', ')
+    const km = Math.round(distanceMeters(-6.1754, 106.8272, r.lat, r.lon) / 1000) // from Monas
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lon}`
+    return [{ name: r.name, where, km, mapsUrl }]
+  }).slice(0, 3)
 }
