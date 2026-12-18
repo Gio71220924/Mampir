@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icons/icon.svg" width="112" alt="Mampir"></p>
+
 # Mampir
 
 A Jakarta places wishlist with the MRT, LRT, KRL or TJ ride to every spot. Installable web app (PWA).
