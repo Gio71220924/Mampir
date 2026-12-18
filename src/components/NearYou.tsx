@@ -1,19 +1,11 @@
-import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
 import type { Here } from '../lib/location'
-import { loadStations, nearestStop, type Nearest } from '../lib/stations'
+import { useNearestStop } from '../lib/stations'
 
 // Board v4-MapHere: the nearest stop to where you stand. A guest has no saved spots to list yet.
 export function NearYou({ here }: { here: Here }) {
   const { t } = useT()
-  const [stop, setStop] = useState<Nearest | null>()
-  useEffect(() => {
-    let live = true
-    loadStations().then((rows) => live && setStop(nearestStop(rows, here.lat, here.lng)))
-    return () => {
-      live = false
-    }
-  }, [here.lat, here.lng])
+  const stop = useNearestStop(here.lat, here.lng)
   if (!stop) return null
   const distance = stop.meters < 1000 ? `${stop.meters} m` : `${(stop.meters / 1000).toFixed(1)} km`
   return (

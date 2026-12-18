@@ -11,9 +11,11 @@ import { OfflineScreen } from '../components/OfflineScreen'
 import { useDark } from '../components/Obj3D'
 import { PlaceSearch } from '../components/PlaceSearch'
 import { SpotSheet } from '../components/SpotSheet'
+import { StopMarker } from '../components/StopMarker'
 import { TabBar } from '../components/TabBar'
 import { useT } from '../i18n'
 import { useOnline } from '../lib/online'
+import { useNearestStop, WALKABLE_MINUTES } from '../lib/stations'
 import { locate, needsAskSheet, ROUGH_METERS, type Here, type LocateFailure } from '../lib/location'
 import { JAKARTA_CENTER, rememberPendingSave, type Spot } from '../lib/spots'
 
@@ -38,6 +40,19 @@ export function MapPage() {
   const [finding, setFinding] = useState(false)
   const [here, setHere] = useState<Here | null>(null)
   const [failed, setFailed] = useState<LocateFailure | null>(null)
+  // The nearest stop to the picked spot, or to you when no spot is picked, drawn on the map too.
+  const focus = spot ?? here
+  const found = useNearestStop(focus?.lat, focus?.lng)
+  const stop = found && found.walkMinutes <= WALKABLE_MINUTES ? found : null
+
+  // Show the spot (or you) and its stop together, clear of the search box and the card below.
+  useEffect(() => {
+    if (!focus || !stop) return
+    map.current?.fitBounds(
+      [[Math.min(focus.lng, stop.lng), Math.min(focus.lat, stop.lat)], [Math.max(focus.lng, stop.lng), Math.max(focus.lat, stop.lat)]],
+      { padding: { top: 150, bottom: 330, left: 60, right: 60 }, maxZoom: 17, duration: 300 },
+    )
+  }, [focus?.lat, focus?.lng, stop?.lat, stop?.lng]) // eslint-disable-line react-hooks/exhaustive-deps -- refit only when a point moves
 
   function select(picked: Spot) {
     setSpot(picked)
@@ -97,6 +112,11 @@ export function MapPage() {
         >
           {/* OpenStreetMap's licence and Geoapify's free plan ask for these credits on the map. Don't remove them. */}
           <AttributionControl compact position="top-right" customAttribution='Powered by <a href="https://www.geoapify.com/" target="_blank">Geoapify</a>' />
+          {stop && (
+            <Marker latitude={stop.lat} longitude={stop.lng} anchor="left" offset={[-7, 0]}>
+              <StopMarker stop={stop} />
+            </Marker>
+          )}
           {here && (
             <Marker latitude={here.lat} longitude={here.lng} anchor="center">
               <span className="you-dot" role="img" aria-label={t('you')} />

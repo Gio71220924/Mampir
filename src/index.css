@@ -334,3 +334,8 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 
 /* Offline (board More #16) */
 .offline-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-pill); border: 1.5px solid var(--ink); }
+
+/* The nearest stop on the map (src/components/StopMarker.tsx) */
+.stop-marker { display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.stop-dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--ink); border: 3px solid var(--white); box-shadow: 0 0 0 1.5px var(--ink); }
+.stop-label { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--white); border: 1.5px solid var(--ink); color: var(--ink); white-space: nowrap; box-shadow: var(--shadow-soft); }
