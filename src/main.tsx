@@ -5,6 +5,7 @@ import './index.css'
 import { UpdateBanner } from './components/UpdateBanner'
 import { LangProvider } from './i18n'
 import { Install } from './pages/Install'
+import { LocationOff } from './pages/LocationOff'
 import { Profile } from './pages/Profile'
 import { Saved } from './pages/Saved'
 import { SignIn } from './pages/SignIn'
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
   // The map is by far the biggest part of the app, so it loads on its own.
   { path: '/map', lazy: async () => ({ Component: (await import('./pages/MapPage')).MapPage }), hydrateFallbackElement: <></> },
   { path: '/spot', element: <SpotPage /> },
+  { path: '/location-off', element: <LocationOff /> },
   { path: '/saved', element: <Saved /> },
   { path: '/profile', element: <Profile /> },
   { path: '/signin', element: <SignIn /> },

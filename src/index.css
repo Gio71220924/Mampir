@@ -162,7 +162,7 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 .welcome-card { margin: var(--space-4) 0; padding: var(--space-4); border: 2px solid var(--ink); border-radius: var(--radius-md); background: var(--white); box-shadow: var(--shadow-hard); }
 
 /* Add to Home Screen (board v4 #2) */
-.icon-link { width: 44px; height: 44px; margin-left: -12px; flex: none; display: grid; place-items: center; }
+.icon-link { width: 44px; height: 44px; margin-left: -12px; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .home-mock { position: relative; flex: none; height: 120px; margin-top: var(--space-4); display: flex; align-items: center; justify-content: center; gap: 18px; border-radius: var(--radius-md); background: var(--ink); box-shadow: var(--shadow-hard); overflow: hidden; }
 .home-mock-app { width: 52px; height: 52px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); }
 .home-mock-mampir { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--paper); }
@@ -298,7 +298,7 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 
 /* Spot (board More #44) */
 .spot-top { display: flex; justify-content: space-between; margin: 0 -12px var(--space-2); }
-.spot-top .icon-link { margin: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.spot-top .icon-link { margin: 0; }
 .spot-window { margin: 0; flex: none; }
 .spot-window .window-body { height: 220px; display: grid; place-items: center; }
 .spot-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -309,3 +309,21 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 .mode-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 .spot-credit { margin-top: auto; padding-top: var(--space-6); }
 .sheet .heading a { text-decoration: none; }
+
+/* Show where I am (boards in Map and your location) */
+.map-bottom { position: absolute; left: var(--space-4); right: var(--space-4); bottom: calc(var(--tabbar-bottom) + 74px); z-index: 12; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); pointer-events: none; }
+.map-bottom > * { pointer-events: auto; }
+.locate-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: var(--shadow-glass); color: var(--ink); font-weight: 700; cursor: pointer; }
+.map-banner { align-self: stretch; margin: 0; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--white); border: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.banner-dot { width: 12px; height: 12px; margin-top: 5px; flex: none; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 2px var(--ink); }
+.near-you { align-self: stretch; padding: var(--space-4); border-radius: var(--radius-md); background: var(--white); border: 2px solid var(--ink); }
+.near-you .kicker { margin: 0; }
+.you-dot { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--pink); border: 3px solid #ffffff; box-shadow: 0 0 0 2px #141216, 0 0 0 10px rgba(255, 95, 168, 0.25); }
+.scrim { position: fixed; inset: 0; z-index: 25; background: rgba(20, 18, 22, 0.4); }
+.ask-sheet { position: fixed; z-index: 26; bottom: calc(env(safe-area-inset-bottom) + var(--space-3)); }
+.ask-sheet .btn { min-height: 52px; }
+.link-row { color: var(--ink); text-decoration: none; padding: var(--space-2) 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+  .ask-sheet { animation: sheet-up 300ms cubic-bezier(.23,1,.32,1) both; }
+}
