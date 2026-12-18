@@ -1,5 +1,5 @@
 # Settings the Supabase CLI reads when it deploys functions.
 
-# search-ai is open to guests: it sets its own daily limit instead of checking a signed-in user.
-[functions.search-ai]
+# mampir-ai is open to guests: it sets its own daily limit instead of checking a signed-in user.
+[functions.mampir-ai]
 verify_jwt = false

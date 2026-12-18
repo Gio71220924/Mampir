@@ -1,7 +1,8 @@
 // Search with AI: turns what someone typed ("monas", "kopi enak deket blok m") into a search
 // Geoapify understands. Claude only reads the words; Geoapify finds the real place. Claude never
 // writes addresses, hours, fares, routes or reviews. Nothing typed is kept after the call.
-// Deploy: npx supabase functions deploy search-ai (verify_jwt is off in supabase/config.toml).
+// Deploy: npx supabase functions deploy mampir-ai (verify_jwt is off in supabase/config.toml),
+// or paste this file into the dashboard's editor with JWT verification turned off.
 // Secret: ANTHROPIC_API_KEY under Edge Functions > Secrets. Never in the app or a VITE_ variable.
 import Anthropic from 'npm:@anthropic-ai/sdk'
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -93,7 +94,7 @@ Deno.serve(async (req) => {
       area: typeof reading?.area === 'string' ? reading.area : null,
     })
   } catch (e) {
-    console.error('search-ai', e instanceof Error ? e.message : e)
+    console.error('mampir-ai', e instanceof Error ? e.message : e)
     return reply(origin, 502, { error: 'ai_unavailable' })
   }
 })

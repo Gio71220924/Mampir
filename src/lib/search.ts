@@ -1,4 +1,5 @@
 import { JABODETABEK, type Spot } from './spots'
+import { loadStations } from './stations'
 
 // Place search on OpenStreetMap data through Geoapify (https://www.geoapify.com). The free plan
 // needs no card; its key is public by design, locked to Mampir's domains in the Geoapify
@@ -77,14 +78,28 @@ type PlaceFeature = { properties: AutocompleteResult & { categories?: string[] }
 
 // Places of one Geoapify category around an area, such as cafes near Blok M (Search with AI).
 export async function placesNear(category: string, area: string | null, lang: 'en' | 'id'): Promise<Suggestion[]> {
-  let center = '106.8272,-6.1754' // Monas, when no area was named
-  if (area) {
-    const { west, south, east, north } = JABODETABEK
-    const { results } = await get('/v1/geocode/search', { text: area, filter: `rect:${west},${south},${east},${north}`, limit: '1', format: 'json' })
-    if (results?.[0]) center = `${results[0].lon},${results[0].lat}`
-  }
+  const point = area ? await areaCenter(area) : null
+  const center = point ? `${point.lng},${point.lat}` : '106.8272,-6.1754' // Monas, when no area was named
   const { features } = (await get('/v2/places', { categories: category, filter: `circle:${center},1500`, bias: `proximity:${center}`, lang, limit: '5' })) as { features: PlaceFeature[] }
   return features.flatMap(({ properties: r }) =>
     r.name ? [{ id: r.place_id, name: r.name, address: shortAddress(r.address_line2), lat: r.lat, lng: r.lon, area: r.district ?? r.suburb ?? r.city }] : [],
   )
+}
+
+// Where an area named in a search is, such as "Blok M". Jakarta's areas are often named after their
+// station, and Geoapify places some of them in the wrong part of town, so Mampir's own station list
+// is asked first (trains before TJ stops); Geoapify only when no station has the name.
+export async function areaCenter(area: string): Promise<{ lat: number; lng: number; name: string } | null> {
+  const want = area.toLowerCase().trim()
+  const rows = await loadStations()
+  const rank = (mode: string) => (mode === 'TJ' ? 1 : 0)
+  const hit = rows
+    .filter(([name]) => name.toLowerCase().startsWith(want))
+    .sort((a, b) => rank(a[1]) - rank(b[1]) || a[0].length - b[0].length)[0]
+  if (hit) return { name: hit[0], lat: hit[2], lng: hit[3] }
+
+  const { west, south, east, north } = JABODETABEK
+  const { results } = await get('/v1/geocode/search', { text: `${area}, Jakarta`, filter: `rect:${west},${south},${east},${north}`, bias: 'proximity:106.8272,-6.1754', limit: '1', format: 'json' })
+  const r = results?.[0]
+  return r ? { lat: r.lat, lng: r.lon, name: r.formatted } : null
 }
