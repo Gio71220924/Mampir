@@ -28,7 +28,7 @@ export function Welcome() {
   return (
     <main className="screen ground-dots on-bright">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <img src="/icons/icon.svg" alt="Mampir" width={44} height={44} style={{ borderRadius: 12, border: '2px solid var(--ink)' }} />
+        <img src="/brand/mampir-lockup-horizontal-light-bg.svg" alt="Mampir" width={164} height={30} />
         <div className="seg seg-glass" role="group" aria-label={t('language')}>
           {(['en', 'id'] as Lang[]).map((l) => (
             <button key={l} type="button" aria-pressed={lang === l} aria-label={l === 'en' ? 'English' : 'Bahasa Indonesia'} onClick={() => setLang(l)}>
