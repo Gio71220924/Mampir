@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { SavedTabs } from '../components/SavedTabs'
 import { TabBar } from '../components/TabBar'
 import { useT } from '../i18n'
 
@@ -13,6 +14,7 @@ export function Saved() {
           {t('profile')}
         </Link>
       </header>
+      <SavedTabs />
 
       <div style={{ marginTop: 'auto', marginBottom: 'auto', textAlign: 'center' }}>
         <h1 className="title">{t('savedTitle')}</h1>

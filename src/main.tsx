@@ -7,6 +7,8 @@ import { LangProvider } from './i18n'
 import { Install } from './pages/Install'
 import { LocationOff } from './pages/LocationOff'
 import { Profile } from './pages/Profile'
+import { RidePage } from './pages/RidePage'
+import { Rides } from './pages/Rides'
 import { Saved } from './pages/Saved'
 import { Settings } from './pages/Settings'
 import { SignIn } from './pages/SignIn'
@@ -23,6 +25,8 @@ const router = createBrowserRouter([
   { path: '/spot', element: <SpotPage /> },
   { path: '/location-off', element: <LocationOff /> },
   { path: '/saved', element: <Saved /> },
+  { path: '/rides', element: <Rides /> },
+  { path: '/rides/:slug', element: <RidePage /> },
   { path: '/profile', element: <Profile /> },
   { path: '/settings', element: <Settings /> },
   { path: '/signin', element: <SignIn /> },
