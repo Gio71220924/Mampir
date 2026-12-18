@@ -19,7 +19,7 @@ This is week 1 of the v1 plan: guests can open the map, search places in Greater
 | --- | --- |
 | `src/pages/` | Screens: Welcome, Map, Saved (guest), Profile (guest), Sign in (placeholder) |
 | `src/components/PlaceSearch.tsx` | Search box with OpenStreetMap suggestions |
-| `src/lib/photon.ts` | The search request to Photon |
+| `src/lib/search.ts` | The search request to Geoapify |
 | `src/components/SpotSheet.tsx` | The spot card with Save and Go |
 | `src/lib/spots.ts` | The `Spot` type, Jakarta bounds, the Google Maps directions link |
 | `src/lib/supabase.ts` | The Supabase client (used from week 3) |
@@ -42,7 +42,7 @@ This is week 1 of the v1 plan: guests can open the map, search places in Greater
 4. `npm run dev`, then open the address it prints.
 5. To try it on your phone on the same Wi-Fi: `npm run dev -- --host` and open the Network address.
 
-The map and search work without any key.
+The map works without any key; search needs `VITE_GEOAPIFY_KEY`.
 
 ## Commits
 
@@ -51,7 +51,7 @@ Run `npm run commit` instead of `git commit`. Commitizen asks for the type (feat
 ## Accounts and keys (do these once)
 
 ### Map and search
-No account, key or card needed. The map is MapLibre with OpenFreeMap tiles and the search is Photon, both on OpenStreetMap data. Keep the OpenStreetMap credit on the map: its licence asks for it. **Go** opens Google Maps through a plain link.
+No card needed. The map is MapLibre with OpenFreeMap tiles, and the search is Geoapify's free plan, both on OpenStreetMap data. Put the Geoapify key in `VITE_GEOAPIFY_KEY` and lock it to Mampir's domains in the Geoapify dashboard. Keep the OpenStreetMap credit on the map: its licence asks for it. **Go** opens Google Maps through a plain link.
 
 Both are free shared services with no uptime promise. A missing place can be added at [openstreetmap.org](https://www.openstreetmap.org).
 

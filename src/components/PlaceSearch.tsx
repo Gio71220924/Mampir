@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
-import { searchPlaces } from '../lib/photon'
+import { searchPlaces, spotFromSuggestion, type Suggestion } from '../lib/search'
 import type { Spot } from '../lib/spots'
 
-// Search box with suggestions from OpenStreetMap (see src/lib/photon.ts).
+// Search box with suggestions from OpenStreetMap (see src/lib/search.ts).
 export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
   const { t, lang } = useT()
   const [input, setInput] = useState('')
-  const [results, setResults] = useState<Spot[]>([])
+  const [results, setResults] = useState<Suggestion[]>([])
   const [status, setStatus] = useState<'idle' | 'empty' | 'error'>('idle')
 
   const query = input.trim()
-  const searching = query.length >= 2
+  const searching = query.length >= 3
 
   useEffect(() => {
     if (!searching) return
     const abort = new AbortController()
-    // Wait for a short pause in typing, so every key press isn't a request to a shared free server.
+    // Wait for a pause in typing: every request counts against the free daily allowance.
     const timer = window.setTimeout(async () => {
       try {
         const list = await searchPlaces(query, lang, abort.signal)
@@ -27,17 +27,21 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
         setResults([])
         setStatus('error')
       }
-    }, 300)
+    }, 450)
     return () => {
       abort.abort()
       window.clearTimeout(timer)
     }
   }, [query, searching, lang])
 
-  function pick(spot: Spot) {
-    onSelect(spot)
-    setInput('')
-    setResults([])
+  async function pick(s: Suggestion) {
+    try {
+      onSelect(await spotFromSuggestion(s))
+      setInput('')
+      setResults([])
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -55,13 +59,16 @@ export function PlaceSearch({ onSelect }: { onSelect: (spot: Spot) => void }) {
       {searching && results.length > 0 && (
         <ul className="suggestions" aria-label={t('searchLabel')}>
           {results.map((s) => (
-            <li key={s.placeId}>
+            <li key={s.id}>
               <button className="suggestion" type="button" onClick={() => pick(s)}>
                 <span className="body-strong" style={{ display: 'block' }}>{s.name}</span>
                 {s.address && <span className="caption muted">{s.address}</span>}
               </button>
             </li>
           ))}
+          <li className="caption muted search-credit">
+            Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer">Geoapify</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
+          </li>
         </ul>
       )}
       {searching && status !== 'idle' && (

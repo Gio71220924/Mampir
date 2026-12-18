@@ -233,6 +233,7 @@ body:not(:has(.tabbar)) .update-banner, body:has(.sheet) .update-banner { displa
 }
 .suggestion + .suggestion { border-top: 1px solid var(--line); }
 .search-note { margin: var(--space-2) var(--space-2) 0; }
+.search-credit { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); }
 
 /* Spot sheet on the map */
 .sheet {

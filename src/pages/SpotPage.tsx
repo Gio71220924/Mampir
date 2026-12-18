@@ -87,6 +87,7 @@ function SpotView({ spot }: { spot: Spot }) {
 
       <p className="caption muted spot-credit">
         {t('placeInfo')} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
+        {' · '}Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer">Geoapify</a>
       </p>
     </main>
   )

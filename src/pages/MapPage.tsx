@@ -41,8 +41,8 @@ export function MapPage() {
           attributionControl={false}
           style={{ width: '100%', height: '100%' }}
         >
-          {/* OpenStreetMap's licence asks for this credit on the map. Don't remove it. */}
-          <AttributionControl compact position="top-right" />
+          {/* OpenStreetMap's licence and Geoapify's free plan ask for these credits on the map. Don't remove them. */}
+          <AttributionControl compact position="top-right" customAttribution='Powered by <a href="https://www.geoapify.com/" target="_blank">Geoapify</a>' />
           {spot && (
             <Marker latitude={spot.lat} longitude={spot.lng} anchor="bottom">
               <MapPin picked />
